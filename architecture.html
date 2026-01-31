@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Architecture</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad:true });</script>
+<link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body>
+<header>
+<img src="assets/logo.png" height="40"/>
+<h1>NPSP Plus – Technical Handover</h1>
+</header>
+<nav>
+<a href="index.html">Overview</a>
+<a href="architecture.html">Architecture</a>
+<a href="services.html">Core Services</a>
+<a href="flows.html">Business Flows</a>
+<a href="impact.html">Change Impact</a>
+<a href="release.html">Release & Upgrades</a>
+<a href="testing.html">Test Strategy</a>
+<a href="apex/apex-index.html">Apex Catalog</a>
+</nav>
+<main>
+
+<div class="mermaid">
+flowchart TB
+UI[Salesforce UI / LWC]
+TR[Triggers]
+HD[Trigger Handlers]
+SV[Service Layer]
+SL[Selector Layer]
+NPSP[NPSP Core Objects]
+EXT[Custom Objects & Metadata]
+
+UI --> TR --> HD --> SV --> SL
+SV --> NPSP
+SV --> EXT
+</div>
+
+<p>Strict separation of concerns supports safe managed-package evolution.</p>
+
+</main>
+</body>
+</html>

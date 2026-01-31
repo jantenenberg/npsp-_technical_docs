@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Business Flows</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad:true });</script>
+<link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body>
+<header>
+<img src="assets/logo.png" height="40"/>
+<h1>NPSP Plus – Technical Handover</h1>
+</header>
+<nav>
+<a href="index.html">Overview</a>
+<a href="architecture.html">Architecture</a>
+<a href="services.html">Core Services</a>
+<a href="flows.html">Business Flows</a>
+<a href="impact.html">Change Impact</a>
+<a href="release.html">Release & Upgrades</a>
+<a href="testing.html">Test Strategy</a>
+<a href="apex/apex-index.html">Apex Catalog</a>
+</nav>
+<main>
+
+<h2>Donation → Payment → NPSP Impact</h2>
+
+<div class="mermaid">
+sequenceDiagram
+participant User
+participant UI
+participant Trigger
+participant Service
+participant NPSP
+
+User->>UI: Create Donation
+UI->>Trigger: Opportunity Insert
+Trigger->>Service: Donation processing
+Service->>NPSP: Create Payment
+Service->>NPSP: Apply Allocations
+</div>
+
+</main>
+</body>
+</html>
